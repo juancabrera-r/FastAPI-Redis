@@ -45,23 +45,23 @@
     <!-- Stylesheet -->
     <link rel="stylesheet"
           type="text/css"
-          href="{{ url_for("static", path='css/main.css') }}">
+          href="/static/css/main.css">
 
     <!-- Set a theme color that matches your website's primary color -->
     <meta name="theme-color" content="#527c9f">
 
     <!-- Favicon for all browsers -->
     <link rel="icon"
-          href="{{ url_for('static', path='icons/favicon.ico') }}"
+          href="/static/icons/favicon.ico"
           sizes="any">
     <link rel="icon"
-          href="{{ url_for('static', path='icons/icon.svg') }}"
+          href="/static/icons/icon.svg"
           type="image/svg+xml">
 
     <!-- Apple touch icon for iOS devices -->
     <link rel="apple-touch-icon"
           sizes="180x180"
-          href="{{ url_for('static', path='icons/icon.png') }}">
+          href="/static/icons/icon.png"
     <!-- Web app manifest for Progressive Web Apps -->
     <link rel="manifest"
           href="{{ url_for('static', path='site.webmanifest') }}">
@@ -74,7 +74,7 @@
       <nav class="navbar navbar-expand-md bg-steel fixed-top"
            data-bs-theme="dark">
         <div class="container">
-          <a class="navbar-brand me-4" href="{{ url_for("home") }}">FastAPI Blog</a>
+          <a class="navbar-brand me-4" href="/">FastAPI Blog</a>
           <button class="navbar-toggler"
                   type="button"
                   data-bs-toggle="collapse"
@@ -88,7 +88,7 @@
             <div class="navbar-nav me-auto">
               <a class="nav-link active"
                  aria-current="page"
-                 href="{{ url_for("home") }}">Home</a>
+                 href="/">Home</a>
             </div>
             <!-- Navbar Right Side -->
             <div class="navbar-nav">
