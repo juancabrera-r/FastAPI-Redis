@@ -1,0 +1,8 @@
+{% extends "layaout.html" %}
+{% block content %}
+    <h1>FastAPI Redis Example</h1>
+    {% for post in posts %}
+    <h2>{{ post.title }}</h2>
+    <p>{{ post.content }}</p>
+    {% endfor %}
+{% endblock %}

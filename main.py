@@ -1,13 +1,16 @@
 import httpx
 import json
 
-from fastapi import FastAPI
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, Request
+from fastapi.templating import Jinja2Templates
 from redis import Redis
 
 
 
 app = FastAPI()
+
+templates = Jinja2Templates(directory="templates")
+
 
 @app.on_event("startup")
 async def startup_event():
@@ -23,9 +26,27 @@ async def shutdown_event():
     app.state.redis.close()
     await app.state.http_client.aclose()
 
+posts = [
+    {
+        "id": 1,
+        "title": "First Post",
+        "content": "This is the content of the first post."
+    },
+    {
+        "id": 2,
+        "title": "Second Post", 
+        "content": "This is the content of the second post."
+    }
+]
 
-@app.get("/", response_class=HTMLResponse)
-def home():
-    return f"<h1>Test html</h1>"
-
-
+@app.get("/", include_in_schema=False)
+def home(request: Request):
+    return templates.TemplateResponse(
+        request,
+        "home.html",
+        {
+            "request": request,
+            "posts": posts,
+            "title": "Home"
+        }
+    )
